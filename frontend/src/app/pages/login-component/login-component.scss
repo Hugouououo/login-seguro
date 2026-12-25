@@ -1,0 +1,11 @@
+@use '../../../styles.scss';
+
+.principal{
+    background-color: whitesmoke;
+      max-width: 600px;
+  margin: 0 auto;
+}
+
+.titulo{
+    color: styles.$charcoal-brown;
+}

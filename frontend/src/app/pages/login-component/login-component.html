@@ -1,34 +1,35 @@
-<h1>Login seguro!</h1>
-
-<form [formGroup]="loginForm" (ngSubmit)="login()">
-    <div class="campos_input" id="campos_input_email">
-        <label for="input__email">Digite seu email</label>
-        <input
-            type="text"
-            id="input__email"
-            formControlName="email" 
-            placeholder="email@email.com"
-            required>
+<main class="principal">
+    <h1 class="titulo">Login seguro!</h1>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <div class="campos_input" id="campos_input_email">
+            <label for="input__email">Digite seu email</label>
+            <input
+                type="text"
+                id="input__email"
+                formControlName="email"
+                placeholder="email@email.com"
+                required>
+        </div>
+        <div class="campos_input" id="campos_input_senha">
+            <label for="input__senha">Digite sua senha</label>
+            <input
+                type="password"
+                id="input__senha"
+                formControlName="senha"
+                placeholder="********"
+                required>
+        </div>
+        <button
+            [disabled]="loginForm.invalid"
+            type="submit">
+            Entrar
+        </button>
+        <!-- [ngClass]="loginForm.valid ? 'botao-entrar' : 'botao-salvar'" -->
+    </form>
+    
+    <div class="links">
+        <a>Esqueci minha senha.</a>
+        <a routerLink="/criar-login">Criar minha conta.</a>
     </div>
-    <div class="campos_input" id="campos_input_senha">
-        <label for="input__senha">Digite sua senha</label>
-        <input
-            type="password"
-            id="input__senha"
-            formControlName="senha"
-            placeholder="********"
-            required>
-    </div>
-    <button
-        [disabled]="loginForm.invalid" 
-        type="submit">
-        Entrar
-    </button>        
-    <!-- [ngClass]="loginForm.valid ? 'botao-entrar' : 'botao-salvar'" -->
-</form>
-
-<div class="links">
-    <a>Esqueci minha senha.</a>
-    <a routerLink="/criar-login">Criar minha conta.</a>
-</div>
-
+</main>

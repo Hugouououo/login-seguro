@@ -26,13 +26,21 @@ export class CriarLoginComponent {
   confirmarSenha(): boolean{
     const senha1 = this.loginForm.get('senha')?.value
     const senha2 = this.loginForm.get('senha2')?.value
-    if (senha1 === senha2) {
+    if (senha1 == senha2) {
       return true
     } else { return false }
   }
 
+  // valida se tudo tá certo pra liberar o botão e o login
+  camposValidos():boolean{
+    if(
+      this.loginForm.valid &&
+      this.confirmarSenha() == true
+    ){return true} else{return false}
+  }
+
   criar(): void {
-    if (this.loginForm.valid) {
+    if (this.camposValidos() == true) {
       this.router.navigate(['/login-criado']);
     }
   }
